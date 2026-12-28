@@ -1,4 +1,5 @@
 export const en = {
+  tutorial: 'Try the SVG loop simulator →',
   gifError: 'GIF export failed. Try downloading the animated SVG.',
   gifTitle: 'Save a looping train animation, even when preview motion is off',
   github: 'Star on GitHub', head: 'Your GitHub year,', rail: 'by rail.',
@@ -22,6 +23,7 @@ export const en = {
   localSetup: 'Local data stays offline. Download SVG, save it as coast.svg beside your README.md and paste the line below.',
 }
 export const zh = {
+  tutorial: '互动演示 · 像素列车怎样无缝循环（英文）→',
   gifError: 'GIF 导出失败，请尝试下载 SVG 动画。',
   gifTitle: '导出循环列车动画，即使预览已关闭动画',
   github: '去 GitHub 点星', head: '你的 GitHub 这一年，', rail: '坐火车看。',

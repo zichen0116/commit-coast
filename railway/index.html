@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ed">
+<meta name="description" content="Scrub through a CSS animation and see why a second SVG train makes the loop seamless. Download a working example for your README.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<meta property="og:image" content="https://zichen0116.github.io/commit-coast/examples/postcard.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zichen0116.github.io/commit-coast/railway/">
+<link rel="icon" href="../site/logo.svg">
+<link rel="stylesheet" href="../site/style.css">
+<link rel="stylesheet" href="railway.css">
+<title>How to loop an SVG train with CSS · Commit Coast</title>
+<script type="module" src="railway.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="../"><img src="../site/logo.svg" width="33" height="33" alt="">Commit Coast</a>
+  <a class="github" href="https://github.com/zichen0116/commit-coast/blob/main/src/train.mjs">Train source ↗</a>
+</header>
+<main>
+  <section class="intro">
+    <h1>One train, <em>two copies.</em></h1>
+    <p>Make a seamless SVG loop with CSS. As the train leaves the right edge, its twin arrives on the left.</p>
+  </section>
+  <article aria-label="Train animation simulator">
+    <div class="top" id="options" hidden>
+      <div class="serial"><i></i>Loop simulator</div>
+      <div class="themes" role="group" aria-label="Train copies">
+        <button id="one" aria-pressed="false">One copy</button>
+        <button id="two" aria-pressed="true">Two copies</button>
+      </div>
+      <button class="primary" id="play">Play</button>
+    </div>
+    <div id="scene">
+      <img src="../examples/sunset.svg" width="1024" height="416" alt="A train on a bridge at sunset">
+    </div>
+    <div id="controls" hidden>
+      <div class="track">
+        <input id="distance" type="range" min="0" max="512" value="256" aria-label="Train travel in SVG units">
+        <output id="clock" for="distance" aria-live="off">9.00 s</output>
+      </div>
+      <div class="tear"></div>
+      <div class="top">
+        <span id="readout"></span>
+        <button id="edge">Jump to edge</button>
+      </div>
+    </div>
+  </article>
+  <section class="lesson">
+    <h2>Where did half the train go?</h2>
+    <p>Choose <strong>One copy</strong> and drag the slider to the end. The 210-unit train disappears completely before the animation restarts. The track stays empty for more than five seconds.</p>
+    <p>Jump to the edge and switch to <strong>Two copies</strong>. At nine seconds, the front 105 units enter from the left while the rear 105 are still on the right. Together they make one complete train.</p>
+
+    <h2>Move exactly one viewBox width</h2>
+    <p>Our SVG spans 512 units. The first train starts at <code>(512 − 210) / 2 = 151</code>. A second <code>&lt;use&gt;</code> references the same drawing, 512 units to the left. Move both by 512 and the copy lands at exactly 151.</p>
+    <p>Try it. Focus the slider and press <kbd>Home</kbd>, then <kbd>End</kbd>. The clock changes from 0 to 18 seconds. The two frames look identical because the copy now sits exactly where the original started.</p>
+    <p>Keep the centering transform on the outer group. A CSS transform on the same element would replace it. Use <code>linear</code> so the train keeps its speed across the join.</p>
+
+    <h2>Try the small version</h2>
+    <p>This stripped-down train uses the same spacing as the <a href="https://github.com/zichen0116/commit-coast/blob/main/src/train.mjs">pixel artwork</a>. The preview loads the code below as an <code>&lt;img&gt;</code>. Only the simulator above needs JavaScript to control playback.</p>
+    <div id="sample" hidden>
+      <img id="preview" width="512" height="38" alt="A three-car train drawn with a repeating dash pattern">
+      <a id="download" download="train.svg">Download train.svg ↓</a>
+    </div>
+    <pre tabindex="0"><code id="svg-code">&lt;svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 38"&gt;
+  &lt;style&gt;
+    @keyframes ride {
+      to { transform: translateX(512px) }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .pair {
+        animation: ride 18s linear infinite
+      }
+    }
+  &lt;/style&gt;
+  &lt;defs&gt;
+    &lt;g id="car"&gt;
+      &lt;rect width="68" height="22"
+            rx="3" fill="#d44125"/&gt;
+      &lt;path d="M4 9h60" stroke="#ffefba"
+            stroke-width="8"
+            stroke-dasharray="8 4"/&gt;
+    &lt;/g&gt;
+    &lt;g id="train"&gt;
+      &lt;use href="#car"/&gt;
+      &lt;use href="#car" x="71"/&gt;
+      &lt;use href="#car" x="142"/&gt;
+    &lt;/g&gt;
+  &lt;/defs&gt;
+  &lt;g transform="translate(151 8)"&gt;
+    &lt;g class="pair"&gt;
+      &lt;use href="#train"/&gt;
+      &lt;use href="#train" x="-512"/&gt;
+    &lt;/g&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</code></pre>
+    <p>The media query opts into animation only when the viewer has no reduced-motion preference. Without animation, the first train stays centered and the second sits outside the frame.</p>
+    <p>Save <code>train.svg</code> beside your <code>README.md</code> and add this line. The CSS travels inside the image.</p>
+    <pre><code>![A three-car train](./train.svg)</code></pre>
+    <p>Want the seaside version? <a href="../">Make a railway with your GitHub contributions</a> or <a href="../examples/sunset.svg">open the full SVG</a>.</p>
+  </section>
+  <footer>
+    <span>Built with Codex</span>
+    <a href="https://github.com/zichen0116/commit-coast">Commit Coast · MIT ↗</a>
+  </footer>
+</main>
+</body>
+</html>

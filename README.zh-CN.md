@@ -93,6 +93,10 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 - Action 通过内置的 `github.token` 请求 GitHub GraphQL。命令行检测到 `GH_TOKEN` 或 `GITHUB_TOKEN` 时也会使用 GraphQL。可见性设置、令牌权限和缓存都可能影响统计结果。
 - 发布图片会公开活跃规律、日期范围、名称和总数。涉及私有项目时，请先检查这些信息是否适合分享。
 
+## 列车是怎样无缝循环的？
+
+打开[交互教程（英文）](https://zichen0116.github.io/commit-coast/railway/)，把列车拖到画面边缘，切换一份和两份车身，观察首尾衔接的效果。页面里有可以下载、修改的精简 SVG 示例。
+
 ## 致谢
 
 灵感来自 [snk](https://github.com/Platane/snk) 和 [GitHub Profile 3D Contrib](https://github.com/yoshi389111/github-profile-3d-contrib)。项目使用 Codex 开发。生成器使用的 [Fraunces](site/fonts/fraunces-OFL.txt) 和 [DM Sans](site/fonts/dm-sans-OFL.txt) 字体遵循 SIL 开源字体许可证。
