@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6ec">
+<meta name="description" content="Turn a GitHub contribution graph or local Git log into an animated pixel train for your README. Download SVG and PNG with no signup.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://github-contributions-api.jogruber.de; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Commit Coast — Your GitHub year, by rail">
+<meta property="og:description" content="See your contributions light up a seaside railway. Create an animated SVG for your profile.">
+<meta property="og:image" content="https://zichen0116.github.io/commit-coast/examples/postcard.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/logo.svg">
+<link rel="stylesheet" href="site/style.css">
+<title>Commit Coast — Animated GitHub contribution railway</title>
+<script type="module" src="site/app.mjs"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="gh" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.23c.57.1.78-.25.78-.55v-2.13c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.09 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.54-.29-5.2-1.27-5.2-5.65 0-1.25.44-2.27 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.94 10.94 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.79 1.17 1.81 1.17 3.06 0 4.39-2.67 5.36-5.21 5.64.41.36.78 1.05.78 2.12v3.14c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="m10 13 4-4M9 7l2-2a5 5 0 0 1 7 7l-2 2m-9-4-2 2a5 5 0 0 0 7 7l2-2"/></symbol>
+  <symbol id="import" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM8 14h8m-3-3 3 3-3 3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+</svg>
+<header>
+  <a class="wordmark" href="./"><img src="site/logo.svg" width="33" height="33" alt="">Commit Coast</a>
+  <nav><button id="lang">中文</button>
+    <a class="github" href="https://github.com/zichen0116/commit-coast" target="_blank" rel="noopener"><svg><use href="#gh"/></svg><span data-t="github">Star on GitHub</span></a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <h1><span data-t="head">Your GitHub year,</span> <em data-t="rail">by rail.</em></h1>
+    <p data-t="description">Turn your contributions into an animated pixel railway for your profile README.</p>
+    <form id="lookup">
+      <label for="username"><svg><use href="#gh"/></svg></label>
+      <input id="username" maxlength="41" required placeholder="GitHub username" aria-label="GitHub username" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button class="primary" id="generate"><span data-t="generate">Generate</span><svg><use href="#arrow"/></svg></button>
+    </form>
+    <div class="subline"><span data-t="public">No sign-in</span><span>·</span><button id="importFile"><svg><use href="#import"/></svg><span data-t="import">Use a local Git log</span></button></div>
+    <div id="error" role="alert" hidden></div>
+  </section>
+  <article id="ticket">
+    <div class="top">
+      <div class="serial"><i></i><span id="source">DEMO</span></div>
+      <div class="themes" role="group" aria-label="Theme">
+        <button data-theme="sunset" aria-pressed="true"><b></b><span data-t="sunset">Sunset</span></button>
+        <button data-theme="midnight" aria-pressed="false"><b></b><span data-t="midnight">Midnight</span></button>
+        <button data-theme="sakura" aria-pressed="false"><b></b><span data-t="sakura">Sakura</span></button>
+      </div>
+      <button id="motion" class="icon" aria-label="Disable animation"><svg><use href="#pause"/></svg></button>
+    </div>
+    <div id="art">
+      <img id="picture" src="examples/sunset.svg" alt="Sample contribution calendar with a train by the sea" width="1024" height="416">
+      <div id="cursor" hidden></div>
+      <div id="tooltip" hidden></div>
+    </div>
+    <div class="facts">
+      <div><strong id="active">248</strong><span data-t="active">active days</span></div>
+      <div><strong id="streak">31</strong><span data-t="streak">day streak</span></div>
+      <div><strong id="peak">31</strong><span data-t="peak">best day</span></div>
+      <div class="levels"><span data-t="less">Less</span><i></i><i></i><i></i><i></i><i></i><span data-t="more">More</span></div>
+    </div>
+    <div class="tear"></div>
+    <div class="tools">
+      <button id="svg"><svg><use href="#download"/></svg>SVG</button>
+      <button id="png"><svg><use href="#download"/></svg>PNG</button>
+      <button id="link"><svg><use href="#share"/></svg><span data-t="share">Copy link</span></button>
+      <button id="setup" class="dark"><svg><use href="#gh"/></svg><span data-t="readme">Add to README</span></button>
+    </div>
+  </article>
+  <footer>
+    <details><summary data-t="about">How it works</summary><p data-t="explain"></p><p data-t="privacy"></p><a href="https://github.com/grubersjoe/github-contributions-api" target="_blank" rel="noopener">GitHub Contributions API ↗</a></details>
+    <a href="https://github.com/zichen0116/commit-coast" target="_blank" rel="noopener" data-t="source">Open source · MIT ↗</a>
+  </footer>
+  <noscript>Enable JavaScript to make a railway or use the CLI on GitHub.</noscript>
+</main>
+<dialog id="modal">
+  <form method="dialog"><button class="icon" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <section id="setupPage">
+    <h2 data-t="readme">Add to README</h2>
+    <p data-t="setupIntro"></p>
+    <p data-t="first"></p>
+    <div class="row"><button class="dark" id="copyYaml" data-t="copyYaml">Copy workflow</button><a id="openGit" class="out" data-t="openGit" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+    <details><summary data-t="preview">View workflow</summary><pre id="yaml"></pre></details>
+    <p data-t="second"></p>
+    <pre id="markdown"></pre>
+    <button id="copyMD" class="dark" data-t="copyMD">Copy Markdown</button>
+    <p data-t="manual" class="note"></p>
+  </section>
+  <section id="filePage">
+    <h2 data-t="import">Use a local Git log</h2>
+    <p data-t="fileIntro"></p>
+    <pre id="cmd">git log --format=%ad --date=short &gt; days.txt</pre>
+    <div class="row"><button id="copyCmd" data-t="copyCmd">Copy command</button><button id="choose" class="dark" data-t="choose">Choose file</button></div>
+    <input type="file" accept=".txt,.json" hidden id="file">
+    <p data-t="files" class="note"></p>
+  </section>
+  <div id="status" role="status" hidden></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

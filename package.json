@@ -1,0 +1,16 @@
+{
+  "name": "commit-coast",
+  "description": "A coastal railway through your GitHub contribution calendar",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:zichen0116/commit-coast",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "examples": "node scripts/examples.mjs"
+  }
+}

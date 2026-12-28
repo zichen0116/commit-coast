@@ -1,0 +1,94 @@
+# Commit Coast
+
+**Turn your GitHub contribution graph into an animated pixel railway for your profile README.**
+
+[![A train crosses the bay at sunset above a year of daily contribution lights. Open the generator.](examples/sunset.svg)](https://zichen0116.github.io/commit-coast/)
+
+**[Make yours](https://zichen0116.github.io/commit-coast/)** · [Try @octocat at midnight](https://zichen0116.github.io/commit-coast/?user=octocat&theme=midnight) · [Copy the workflow](examples/coast.yml) · [简体中文](README.zh-CN.md)
+
+All three examples show the same fictional year. Each column below the rails is a week, oldest on the left. Read Sunday to Saturday from top to bottom. Brighter lights mean busier days. Weekly totals shape the distant shore and the height of the waterfront houses.
+
+| Midnight | Sakura |
+| :---: | :---: |
+| [![Blue moonlight and a passing train](examples/midnight.svg)](https://zichen0116.github.io/commit-coast/?theme=midnight) | [![A train under pink clouds](examples/sakura.svg)](https://zichen0116.github.io/commit-coast/?theme=sakura) |
+
+## Add it to your profile
+
+[Open the generator](https://zichen0116.github.io/commit-coast/), enter a GitHub username and choose **Sunset**, **Midnight** or **Sakura**. No sign-in required. Point to a square to see that day's count. Download an animated **SVG** or a still **PNG**. The SVG is self-contained and respects reduced motion.
+
+For a one-time export, save the SVG next to your `README.md` as `coast.svg` and use the Markdown below. For daily updates, let GitHub Actions create the file instead.
+
+1. Generate your own profile, then choose **Add to README → Open GitHub** to open the workflow editor. You can also [copy the default YAML](examples/coast.yml).
+2. In your [public profile repository](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) (`YOURNAME/YOURNAME`), save the workflow as `.github/workflows/coast.yml` on the default branch.
+3. Once **Actions → Commit Coast** has created `coast.svg`, paste this into `README.md`.
+
+```md
+[![My GitHub contribution railway](./coast.svg)](https://github.com/zichen0116/commit-coast)
+```
+
+The workflow runs when you push that YAML file, daily at 03:23 UTC and on manual dispatch. It needs `contents: write` to commit changes to `coast.svg`. If branch protection blocks the push, use the one-time export.
+
+<details>
+<summary>Customize the Action step</summary>
+
+The Action reads the repository owner's calendar by default. It writes the SVG to the runner's workspace. The [full workflow](examples/coast.yml) handles checkout and publishing.
+
+```yaml
+- uses: zichen0116/commit-coast@v1
+  with:
+    username: octocat
+    theme: midnight
+    motion: 'false'
+    output: coast.svg
+```
+
+Omit `username` in your profile repository to use your own calendar. The defaults are `sunset`, `'true'` and `coast.svg`. If you change the path, update the publish step and Markdown too.
+
+</details>
+
+## Draw a local repository
+
+Run this inside a Git repository, then select **Use a local Git log → Choose file** and open `days.txt`.
+
+```sh
+git log --format=%ad --date=short > days.txt
+```
+
+The file contains one author date per commit. The view covers 365 days ending on the latest date in the file. It counts all authors in the current branch's history. Add `--author="you@example.com"` before `>` to filter it. These counts can differ from [GitHub's contribution rules](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference).
+
+You can also open a JSON file of daily counts. Use unique dates and nonnegative integers. Omit `level` to calculate brightness automatically, or set it from 0 to 4.
+
+```json
+[
+  {"date": "2025-04-01", "count": 2},
+  {"date": "2025-04-02", "count": 8}
+]
+```
+
+The browser reads files locally, up to 5 MiB. Download the result to keep it. The daily workflow always fetches a GitHub calendar.
+
+## Run the CLI
+
+Use Node.js 22 or newer. No package installation is needed.
+
+```sh
+git clone https://github.com/zichen0116/commit-coast.git
+cd commit-coast
+node cli.mjs --demo
+node cli.mjs --user octocat --theme midnight --output assets/coast.svg
+node cli.mjs --input days.json --theme sakura --still --output local.svg
+```
+
+`--demo` and `--input` work offline. Save the JSON above as `days.json` for the last command. Git date files work in the browser only. Pick a fresh path to preserve an earlier Commit Coast export.
+
+## Data and privacy
+
+- Browser lookups and tokenless CLI lookups send the username to the third-party [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api) at `github-contributions-api.jogruber.de`. Shared preview links include the username.
+- The Action uses GitHub GraphQL with the built-in `github.token`. The CLI uses GraphQL when `GH_TOKEN` or `GITHUB_TOKEN` is set. Visibility settings, token access and caching can change the totals.
+- Publishing the image reveals the activity pattern, date range, label and total. Check the result before sharing private work.
+
+## Credits
+
+Inspired by [snk](https://github.com/Platane/snk) and [GitHub Profile 3D Contrib](https://github.com/yoshi389111/github-profile-3d-contrib). Built with Codex. The generator uses [Fraunces](site/fonts/fraunces-OFL.txt) and [DM Sans](site/fonts/dm-sans-OFL.txt) under the SIL Open Font License.
+
+[Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/zichen0116/commit-coast/issues) · [MIT license](LICENSE)

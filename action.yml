@@ -1,0 +1,24 @@
+name: Commit Coast
+description: Draw a pixel art railway over your GitHub contributions and save it as an SVG.
+branding:
+  icon: sunset
+  color: orange
+inputs:
+  username:
+    description: GitHub user whose contributions to render
+    default: ${{ github.repository_owner }}
+  theme:
+    description: Choose sunset, midnight or sakura
+    default: sunset
+  output:
+    description: Relative SVG path in the current workspace, such as assets/coast.svg
+    default: coast.svg
+  motion:
+    description: Set to false for a static landscape
+    default: 'true'
+  token:
+    description: GitHub token for the contributions GraphQL query
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: cli.mjs
