@@ -92,8 +92,10 @@ pre{background:#f2eee5;padding:14px;font:13px/1.6 ui-monospace,Consolas,monospac
 }
 @media(max-width:480px){
  h1{font-size:clamp(33px,10.6vw,47px)}h1 em{display:block}
- .tools .dark{flex-basis:100%}.tools #link{margin-left:auto}
+ .tools .dark{flex-grow:2}.tools #link{margin-left:auto}
+ .tools #svg,.tools #png,.tools #gif{flex:1 0 27%}
 }
+@media(min-width:481px) and (max-width:700px){.tools #link span{display:none}}
 @media(max-width:385px){.serial{display:none}.themes{margin-left:0}.github span{display:none}.primary svg{display:none!important}}
 @media(max-width:520px){
  :lang(zh) h1{font-size:clamp(26px,8vw,40px)}

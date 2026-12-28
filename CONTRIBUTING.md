@@ -24,6 +24,7 @@ To preview the site, serve the root with a local static server that supports ES 
 | Dates, levels and calendar sources | [calendar.mjs](src/calendar.mjs), [import.mjs](src/import.mjs) |
 | SVG layout and calendar grid | [render.mjs](src/render.mjs) |
 | Pixel art and motion | [sky.mjs](src/sky.mjs), [coast.mjs](src/coast.mjs), [train.mjs](src/train.mjs) |
+| Browser GIF export | [animate.mjs](site/animate.mjs), [palette.mjs](src/palette.mjs), [gif.mjs](src/gif.mjs) |
 | Generator and translations | [index.html](index.html), [site/](site/), [strings.mjs](site/strings.mjs) |
 | CLI, Action and downloadable workflow | [cli.mjs](cli.mjs), [action.yml](action.yml), [workflow.mjs](src/workflow.mjs) |
 

@@ -14,7 +14,13 @@ All three examples show the same fictional year. Each column below the rails is 
 
 ## Add it to your profile
 
-[Open the generator](https://zichen0116.github.io/commit-coast/), enter a GitHub username and choose **Sunset**, **Midnight** or **Sakura**. No sign-in required. Point to a square to see that day's count. Download an animated **SVG** or a still **PNG**. The SVG is self-contained and respects reduced motion.
+[Open the generator](https://zichen0116.github.io/commit-coast/), enter a GitHub username and choose **Sunset**, **Midnight** or **Sakura**. No sign-in required. Point to a square to see that day's count.
+
+| Export | Best for | Motion |
+| --- | --- | --- |
+| SVG | Profile README | Self-contained animation. Respects reduced motion and the preview toggle. |
+| GIF | Sharing in chats or posts | 18-second train loop at 1024 × 416. Always animated, with a still background. |
+| PNG | A snapshot for a slide or a post | Still image at 2048 × 832. |
 
 For a one-time export, save the SVG next to your `README.md` as `coast.svg` and use the Markdown below. For daily updates, let GitHub Actions create the file instead.
 
