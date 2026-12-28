@@ -23,6 +23,7 @@ function translate() {
   for (const el of all('[data-t]')) el.textContent = messages[el.dataset.t]
   $('lang').textContent = state.lang === 'zh' ? 'English' : '中文'
   $('username').placeholder = messages.username
+  $('gif').title = messages.gifTitle
   $('username').setAttribute('aria-label', messages.username)
   document.querySelector('.themes').setAttribute('aria-label', messages.theme)
   document.querySelector('dialog form button').setAttribute('aria-label', messages.close)
@@ -157,6 +158,25 @@ function download(href, filename) {
 }
 $('link').onclick = () => copy(link())
 $('svg').onclick = () => download(url, 'coast.svg')
+$('gif').onclick = async () => {
+  const snapshot = { ...state }
+  const button = $('gif')
+  const label = button.querySelector('span')
+  button.disabled = true
+  label.textContent = '0%'
+  try {
+    const { animate } = await import('./animate.mjs')
+    const bytes = await animate(snapshot, n => { label.textContent = n + '%' })
+    const file = URL.createObjectURL(new Blob([bytes], { type: 'image/gif' }))
+    download(file, 'coast-' + snapshot.theme + '.gif')
+    setTimeout(() => URL.revokeObjectURL(file), 60000)
+  } catch {
+    toast(messages.gifError)
+  } finally {
+    label.textContent = 'GIF'
+    button.disabled = false
+  }
+}
 $('png').onclick = async () => {
   const img = new Image()
   const src = URL.createObjectURL(new Blob([render(state.data, { ...state, motion: false })], { type: 'image/svg+xml' }))

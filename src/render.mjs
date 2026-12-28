@@ -43,7 +43,7 @@ const style = `<style>
 
 /** Return a standalone SVG. Only a validated username and numeric calendar
  * values can enter markup. The SVG never needs to load external resources. */
-export function render(data, { theme = 'sunset', motion = true, login = 'demo' } = {}) {
+export function render(data, { theme = 'sunset', motion = true, login = 'demo', withTrain = true } = {}) {
   if (!themes.includes(theme)) throw new Error('Unknown theme')
   const name = normalizeLogin(login)
   const c = palettes[theme]
@@ -55,7 +55,7 @@ export function render(data, { theme = 'sunset', motion = true, login = 'demo' }
 ${motion ? style : ''}
 ${sky(theme, motion)}
 ${coast(c, data.weeks)}
-${train(theme, motion)}
+${withTrain ? train(theme, motion) : ''}
 ${bridge(c, data, name)}
 </svg>`
 }

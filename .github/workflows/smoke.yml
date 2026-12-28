@@ -1,0 +1,29 @@
+name: Live integration check
+on:
+  schedule:
+    - cron: '43 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    if: github.repository == 'zichen0116/commit-coast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the published Action and its GraphQL connection
+        uses: zichen0116/commit-coast@v1
+        with:
+          username: octocat
+          output: smoke/coast.svg
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify Pages assets and the tokenless calendar service
+        run: node scripts/live.mjs
