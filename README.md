@@ -93,6 +93,10 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 - The Action uses GitHub GraphQL with the built-in `github.token`. The CLI uses GraphQL when `GH_TOKEN` or `GITHUB_TOKEN` is set. Visibility settings, token access and caching can change the totals.
 - Publishing the image reveals the activity pattern, date range, label and total. Check the result before sharing private work.
 
+## How does the train loop?
+
+[Scrub through the animation](https://zichen0116.github.io/commit-coast/railway/) and switch between one train and two. The interactive guide includes a small SVG you can download and edit.
+
 ## Credits
 
 Inspired by [snk](https://github.com/Platane/snk) and [GitHub Profile 3D Contrib](https://github.com/yoshi389111/github-profile-3d-contrib). Built with Codex. The generator uses [Fraunces](site/fonts/fraunces-OFL.txt) and [DM Sans](site/fonts/dm-sans-OFL.txt) under the SIL Open Font License.
