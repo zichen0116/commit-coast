@@ -109,6 +109,8 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 
 ## 致谢
 
+感谢 [LINUX DO](https://linux.do/) 社区为开发者提供分享开源项目、交流技术经验的空间。
+
 灵感来自 [snk](https://github.com/Platane/snk) 和 [GitHub Profile 3D Contrib](https://github.com/yoshi389111/github-profile-3d-contrib)。项目使用 Codex 开发。生成器使用的 [Fraunces](site/fonts/fraunces-OFL.txt) 和 [DM Sans](site/fonts/dm-sans-OFL.txt) 字体遵循 SIL 开源字体许可证。
 
 [参与贡献](CONTRIBUTING.md) · [反馈问题](https://github.com/zichen0116/commit-coast/issues) · [MIT 许可证](LICENSE)

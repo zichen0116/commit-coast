@@ -109,6 +109,8 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 
 ## Credits
 
+Thanks to the [LINUX DO](https://linux.do/) community for giving developers a place to share open-source projects and learn from each other.
+
 Inspired by [snk](https://github.com/Platane/snk) and [GitHub Profile 3D Contrib](https://github.com/yoshi389111/github-profile-3d-contrib). Built with Codex. The generator uses [Fraunces](site/fonts/fraunces-OFL.txt) and [DM Sans](site/fonts/dm-sans-OFL.txt) under the SIL Open Font License.
 
 [Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/zichen0116/commit-coast/issues) · [MIT license](LICENSE)
