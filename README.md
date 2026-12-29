@@ -12,6 +12,8 @@ All three examples show the same fictional year. Each column below the rails is 
 | :---: | :---: |
 | [![Blue moonlight and a passing train](examples/midnight.svg)](https://zichen0116.github.io/commit-coast/?theme=midnight) | [![A train under pink clouds](examples/sakura.svg)](https://zichen0116.github.io/commit-coast/?theme=sakura) |
 
+[See the three animations together and get GIFs, video and screenshots →](https://zichen0116.github.io/commit-coast/gallery/)
+
 ## Add it to your profile
 
 [Open the generator](https://zichen0116.github.io/commit-coast/), enter a GitHub username and choose **Sunset**, **Midnight** or **Sakura**. No sign-in required. Point to a square to see that day's count.

@@ -22,6 +22,7 @@ function translate() {
   document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en'
   for (const el of all('[data-t]')) el.textContent = messages[el.dataset.t]
   $('lang').textContent = state.lang === 'zh' ? 'English' : '中文'
+  $('gallery').href = 'gallery/?lang=' + (state.lang === 'zh' ? 'zh' : 'en')
   $('username').placeholder = messages.username
   $('gif').title = messages.gifTitle
   $('username').setAttribute('aria-label', messages.username)

@@ -12,6 +12,8 @@
 | :---: | :---: |
 | [![月光下的蓝色海湾与列车](examples/midnight.svg)](https://zichen0116.github.io/commit-coast/?theme=midnight&lang=zh) | [![粉色云霞下的海边列车](examples/sakura.svg)](https://zichen0116.github.io/commit-coast/?theme=sakura&lang=zh) |
 
+[对比三个主题，下载 GIF、中文短视频和高清截图 →](https://zichen0116.github.io/commit-coast/gallery/?lang=zh)
+
 ## 放进 GitHub 个人主页
 
 [打开生成器](https://zichen0116.github.io/commit-coast/?lang=zh)，输入 GitHub 用户名，选择落日、月夜或樱花主题。指向灯格就能查看当天的贡献数。无需登录即可下载。

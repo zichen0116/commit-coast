@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="description" content="Watch a year of GitHub contributions pass in three pixel-art railway scenes. Try your own calendar, or download the animated SVGs, GIFs and screenshots.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta property="og:title" content="One GitHub year, three skies · Commit Coast">
+  <meta property="og:description" content="A week shapes the skyline. Each day lights a square. See three versions of the same calendar and make your own.">
+  <meta property="og:image" content="https://zichen0116.github.io/commit-coast/examples/discover/sakura-output.png">
+  <meta property="og:image:alt" content="A pixel train on a coastal railway above a daily contribution heatmap">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://zichen0116.github.io/commit-coast/gallery/">
+  <link rel="icon" href="../site/logo.svg">
+  <link rel="stylesheet" href="../site/style.css">
+  <link rel="stylesheet" href="gallery.css">
+  <title>One GitHub year, three skies · Commit Coast</title>
+  <script type="module" src="gallery.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="../"><img src="../site/logo.svg" width="33" height="33" alt="">Commit Coast</a>
+  <nav><button id="locale" hidden>中文</button><a class="github" href="https://github.com/zichen0116/commit-coast">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1><span data-zh="同一年的贡献，">One year,</span> <em data-zh="三种天色。">three skies.</em></h1>
+    <p data-zh="试着在三张图里找到年中那段假期。每列是一周，灯光越亮，当天的贡献越多。三张图都使用同一份虚构数据。">Spot the summer break in all three scenes. Each column is a week. Brighter lights mark busier days. All three use the same fictional calendar.</p>
+    <a class="primary" href="../" data-zh="生成我的海岸线 →">Make my railway →</a>
+  </section>
+
+  <figure id="sunset">
+    <a href="../?theme=sunset"><img src="../examples/sunset.svg" width="1024" height="416" alt="Golden light on the water behind a cream and red train at sunset"></a>
+    <figcaption>
+      <h2><small>01</small> <span data-zh="落日">Sunset</span></h2>
+      <a download href="../examples/sunset.svg">SVG ↓</a>
+      <a href="https://github.com/zichen0116/commit-coast/releases/download/web-v1.1.0/sunset-demo.gif">GIF ↓</a>
+      <a href="../?theme=sunset" data-zh="使用这个主题 →">Use theme →</a>
+    </figcaption>
+  </figure>
+  <figure id="midnight">
+    <a href="../?theme=midnight"><img src="../examples/midnight.svg" width="1024" height="416" alt="A moonlit bay with the same calendar drawn in blue"></a>
+    <figcaption>
+      <h2><small>02</small> <span data-zh="月夜">Midnight</span></h2>
+      <a download href="../examples/midnight.svg">SVG ↓</a>
+      <a href="https://github.com/zichen0116/commit-coast/releases/download/web-v1.1.0/moonlight-demo.gif">GIF ↓</a>
+      <a href="../?theme=midnight" data-zh="使用这个主题 →">Use theme →</a>
+    </figcaption>
+  </figure>
+  <figure id="sakura">
+    <a href="../?theme=sakura"><img src="../examples/sakura.svg" width="1024" height="416" alt="A train passing pink clouds and a matching contribution calendar"></a>
+    <figcaption>
+      <h2><small>03</small> <span data-zh="樱花">Sakura</span></h2>
+      <a download href="../examples/sakura.svg">SVG ↓</a>
+      <a href="https://github.com/zichen0116/commit-coast/releases/download/web-v1.1.0/sakura-demo.gif">GIF ↓</a>
+      <a href="../?theme=sakura" data-zh="使用这个主题 →">Use theme →</a>
+    </figcaption>
+  </figure>
+
+  <section class="press">
+    <h2 data-zh="介绍这个项目">Writing about Commit Coast?</h2>
+    <p id="summary" data-zh="Commit Coast 把 GitHub 贡献日历或本地 Git 提交日期画成一条海边铁路。每周的活跃程度影响远处山丘和房屋的高度。无需登录，可导出 SVG、GIF 和 PNG。">Commit Coast draws a pixel railway from a GitHub calendar or local Git dates. Weekly totals shape the hills and houses along the shore. The browser exports SVG, GIF and PNG without sign-in.</p>
+    <p data-zh="可以转载这些示例，注明项目名并链接到开源仓库。下载的 GIF 会始终播放，SVG 则尊重系统的减弱动态效果设置。">You can share these examples with a link to the repository. Downloaded GIFs always animate. The SVGs respect reduced motion.</p>
+    <div class="row">
+      <a href="https://github.com/zichen0116/commit-coast" data-zh="开源仓库 ↗">Source ↗</a>
+      <a href="https://github.com/zichen0116/commit-coast/releases/download/web-v1.1.0/commit-coast-zh.mp4" data-zh="18 秒中文视频 ↓">18s video (中文) ↓</a>
+      <a href="../railway/" data-zh="动画原理互动教程 ↗">Interactive SVG guide ↗</a>
+    </div>
+    <div class="stills">
+      <a href="../examples/discover/generator.png" download><img loading="lazy" src="../examples/discover/generator.png" alt="Generator with the Sunset theme"><span data-zh="生成器">Generator</span></a>
+      <a href="../examples/discover/sunset-ticket.png" download><img loading="lazy" src="../examples/discover/sunset-ticket.png" alt="Sunset preview and controls"><span data-zh="落日车票">Sunset ticket</span></a>
+      <a href="../examples/discover/midnight-calendar.png" download><img loading="lazy" src="../examples/discover/midnight-calendar.png" alt="A single date highlighted on the calendar"><span data-zh="贡献详情">Day inspector</span></a>
+      <a href="../examples/discover/one-copy.png" download><img loading="lazy" src="../examples/discover/one-copy.png" alt="Half a train at the right edge"><span data-zh="单车动画">Single copy</span></a>
+      <a href="../examples/discover/two-copies.png" download><img loading="lazy" src="../examples/discover/two-copies.png" alt="Both halves of the train in the looping animation"><span data-zh="无缝循环">Seamless loop</span></a>
+      <a href="../examples/discover/sakura-output.png" download><img loading="lazy" src="../examples/discover/sakura-output.png" alt="Sakura PNG export"><span data-zh="樱花导出图">Sakura export</span></a>
+    </div>
+  </section>
+  <footer><span>Built with Codex</span><a href="../" data-zh="打开生成器 →">Open the generator →</a></footer>
+</main>
+</body>
+</html>

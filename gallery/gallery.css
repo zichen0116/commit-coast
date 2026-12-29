@@ -1,0 +1,27 @@
+.intro p{max-width:580px;margin-inline:auto;text-wrap:pretty}
+.intro{margin-bottom:36px}
+figure{margin:0 0 30px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 #e2dccf}
+figure>a,figure img{display:block;width:100%;height:auto;border-radius:9px}
+figcaption{display:flex;align-items:center;gap:20px;padding:13px 10px 4px}
+figcaption h2{margin-right:auto;font-size:24px}
+figcaption small{font:600 12px ui-monospace,monospace;color:var(--quiet);margin-right:5px}
+figcaption a:last-child{color:var(--orange)}
+.press{margin:56px auto 0}
+.press p{color:var(--quiet);line-height:1.6;max-width:690px}
+.press .row{gap:24px;flex-wrap:wrap}
+.stills{margin:26px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 14px}
+.stills a{display:flex;flex-direction:column}
+.stills img{width:100%;aspect-ratio:1.95;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#f1ece2}
+.stills span::after{content:" ↓"}
+footer{border-top:1px solid var(--line);font-size:13px}
+@media(max-width:600px){
+ .intro{margin-bottom:24px}
+ figure{padding:5px;margin-bottom:17px;border-radius:12px}
+ figcaption{gap:13px;padding:10px 5px 6px}
+ figcaption small{display:none}
+ figcaption h2{font-size:18px}
+ figcaption a{font-size:12px}
+ .press{margin-top:34px}
+ .press .row{gap:12px}
+ .stills{grid-template-columns:1fr 1fr}
+}
