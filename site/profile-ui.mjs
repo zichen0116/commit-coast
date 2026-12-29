@@ -1,10 +1,7 @@
-import { profileLinks } from '../src/profile.mjs'
 import { fetchHighlights, highlightsMarkdown } from '../src/highlights.mjs'
-import { workflow } from '../src/workflow.mjs'
 
 const $ = id => document.getElementById(id)
 const byDate = (a, b) => a.date.localeCompare(b.date)
-const snippet = '[![Commit Coast](./coast.svg)](https://github.com/zichen0116/commit-coast)'
 
 function element(tag, text) {
   const el = document.createElement(tag)
@@ -20,8 +17,8 @@ function workLink(item) {
   return link
 }
 
-export function initProfile({ state, messages, artwork, dialog, copy, refresh }) {
-  let controller, choices, links, selected
+export function initProfile({ state, messages, dialog, copy, refresh }) {
+  let controller, choices, selected
   const signal = () => {
     controller?.abort()
     controller = new AbortController()
@@ -33,10 +30,9 @@ export function initProfile({ state, messages, artwork, dialog, copy, refresh })
 
   function reset() {
     controller?.abort()
-    choices = links = undefined
+    choices = undefined
     selected = new Map()
     $('picks').replaceChildren()
-    $('mini').removeAttribute('src')
   }
 
   function drawWork() {
@@ -49,81 +45,8 @@ export function initProfile({ state, messages, artwork, dialog, copy, refresh })
     }))
   }
 
-  function showLink({ status, url, workflowUrl }) {
-    const edit = $('editProfile')
-    edit.href = url
-    edit.textContent = status === 'unavailable' ? '@' + state.login + ' ↗' : messages()[status]
-    edit.hidden = false
-    if (workflowUrl) {
-      const target = new URL(workflowUrl)
-      target.searchParams.set('filename', '.github/workflows/coast.yml')
-      target.searchParams.set('value', $('yaml').textContent)
-      $('openGit').href = target.href
-      $('openGit').hidden = false
-    }
-  }
-
-  async function locate() {
-    $('editProfile').hidden = $('openGit').hidden = true
-    if (state.source !== 'live') return
-    if (links?.status === 'ready') return showLink(links)
-    const current = signal()
-    try {
-      const found = await profileLinks(state.login, { signal: current })
-      if (!current.aborted) {
-        links = found
-        showLink(found)
-      }
-    } catch {
-      // The optional editor shortcut must never block copying or downloading.
-    }
-  }
-
-  function previewCode() {
-    const work = $('includeWork').checked ? highlightsMarkdown(state.highlights) : ''
-    $('markdown').textContent = snippet + (work ? '\n\n' + work : '')
-    $('markdown').scrollTop = 0
-  }
-
-  function toggleMode(auto) {
-    $('showWorkflow').setAttribute('aria-pressed', String(auto))
-    $('showMarkdown').setAttribute('aria-pressed', String(!auto))
-    $('auto').hidden = !auto
-    $('mdPanel').hidden = auto
-    $('includeLabel').hidden = auto || !state.highlights.length
-    $('mini').hidden = $('artInfo').parentElement.hidden = auto
-    $('status').hidden = true
-  }
-
-  function open() {
-    const demo = state.source === 'demo'
-    $('demoPrompt').hidden = !demo
-    $('guide').hidden = demo
-    if (demo) {
-      $('demoName').value = $('username').value
-      dialog('setupPage')
-      $('demoName').focus()
-      return
-    }
-    $('mini').src = artwork()
-    $('artInfo').textContent = 'coast.svg  ·  ' + state.data.end
-    $('includeWork').checked = state.highlights.length > 0
-    $('showWorkflow').hidden = state.source !== 'live'
-    $('yaml').textContent = workflow(state)
-    toggleMode(false)
-    previewCode()
-    dialog('setupPage')
-    locate()
-  }
-
-  $('setup').onclick = $('quickSetup').onclick = open
-  $('showWorkflow').onclick = () => toggleMode(true)
-  $('showMarkdown').onclick = () => toggleMode(false)
-  $('saveArt').onclick = () => $('svg').click()
-  $('includeWork').onchange = previewCode
-  $('copyYaml').onclick = () => copy($('yaml').textContent)
-  $('copyMD').onclick = () => copy($('markdown').textContent)
   $('copyWork').onclick = () => copy(highlightsMarkdown(state.highlights))
+
   function updateCount() {
     $('countWork').textContent = selected.size + ' / 3'
     for (const box of $('picks').querySelectorAll('input')) box.disabled = selected.size >= 3 && !box.checked
@@ -194,5 +117,5 @@ export function initProfile({ state, messages, artwork, dialog, copy, refresh })
     if (state.highlights.length) $('highlights').scrollIntoView({block:'nearest'})
   }
 
-  return { reset, drawWork, open }
+  return { reset, drawWork }
 }

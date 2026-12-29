@@ -4,25 +4,7 @@
 
 [![夕阳下，列车驶过海湾。铁轨下方的灯格记录了一整年的贡献。点击打开生成器。](examples/sunset.svg)](https://zichen0116.github.io/commit-coast/?lang=zh)
 
-**[生成我的海岸线](https://zichen0116.github.io/commit-coast/?lang=zh)** · [看看 @octocat 的月夜列车](https://zichen0116.github.io/commit-coast/?user=octocat&theme=midnight&lang=zh) · [English](README.md)
-
-## 嵌入 README
-
-在[生成器](https://zichen0116.github.io/commit-coast/?lang=zh)中选择 **嵌入 README**，将下载的 `coast.svg` 与 `README.md` 放在同一目录，在 README 中引用下方代码。
-
-```md
-[![Commit Coast](./coast.svg)](https://github.com/zichen0116/commit-coast)
-```
-
-SVG 保留列车动画和导出时的贡献数据。[GitHub 个人主页 README 文档 ↗](https://docs.github.com/zh/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
-
-## 展示代表作
-
-**挑选代表作** 支持最多三条你提交且已合并的公开 PR。日历按合并日期（UTC）标记，同一天共用一个圆圈。
-
-勾选 **附带代表作**，Markdown 会在图片下方列出日期和 PR 链接。**复制链接** 可分享在线预览。预览的日期范围随时间推移，超出范围或无法访问的 PR 可能不再显示。
-
-## 主题与导出
+**[生成我的海岸线](https://zichen0116.github.io/commit-coast/?lang=zh)** · [看看 @octocat 的午夜列车](https://zichen0116.github.io/commit-coast/?user=octocat&theme=midnight&lang=zh) · [复制工作流](examples/coast.yml) · [English](README.md)
 
 示例使用虚构数据。铁轨下方每列代表一周，时间从左向右推移。每列从上到下是周日到周六，灯格越亮，当天贡献越多。每周的贡献总数还决定了远处海岸的起伏和沿岸房屋的高度。
 
@@ -32,7 +14,9 @@ SVG 保留列车动画和导出时的贡献数据。[GitHub 个人主页 README 
 
 [对比三个主题，下载 GIF、中文短视频和高清截图 →](https://zichen0116.github.io/commit-coast/gallery/?lang=zh)
 
-在生成器中指向灯格即可查看当天的贡献数。三种主题都能免登录下载。
+## 放进 GitHub 个人主页
+
+[打开生成器](https://zichen0116.github.io/commit-coast/?lang=zh)，输入 GitHub 用户名，选择落日、月夜或樱花主题。指向灯格就能查看当天的贡献数。无需登录即可下载。
 
 | 格式 | 适用场景 | 动画效果 |
 | --- | --- | --- |
@@ -40,12 +24,22 @@ SVG 保留列车动画和导出时的贡献数据。[GitHub 个人主页 README 
 | GIF | 聊天、社区发帖 | 1024 × 416，列车每 18 秒循环一次。背景静止，关闭预览动画后仍可导出动图。 |
 | PNG | 分享截图、制作幻灯片 | 2048 × 832 静图。 |
 
+只想保存这一次的画面，可以把下载的 SVG 命名为 `coast.svg`，放在 `README.md` 旁边，再贴入下方的 Markdown。想每天更新，就让 GitHub Actions 帮你生成图片。
+
+1. 用自己的用户名生成图片，点击 **添加到 README → 打开 GitHub** 进入工作流编辑页。也可以直接[复制默认 YAML](examples/coast.yml)。
+2. 打开你的[个人主页公开仓库](https://docs.github.com/zh/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)（`你的用户名/你的用户名`），将工作流保存到默认分支的 `.github/workflows/coast.yml`。
+3. 等 **Actions → Commit Coast** 生成 `coast.svg` 后，把下面这行贴进 `README.md`。
+
+```md
+[![我的 GitHub 贡献列车](./coast.svg)](https://github.com/zichen0116/commit-coast)
+```
+
+提交上述工作流文件会触发生成。之后每天 UTC 03:23（北京时间 11:23）定时运行，也可以手动触发。工作流需要 `contents: write` 权限，只有在 `coast.svg` 变化时才会提交。如果分支保护阻止推送，可以手动上传下载的图片。
+
 <details>
-<summary>每日更新 · GitHub Actions</summary>
+<summary>自定义 Action 参数</summary>
 
-**嵌入 README → GitHub Actions** 会按当前主题生成工作流。可以直接 **打开 GitHub**，或将[工作流](examples/coast.yml)保存到个人主页仓库默认分支的 `.github/workflows/coast.yml`。生成的 `./coast.svg` 沿用上方 Markdown。
-
-工作流在配置文件变更时、每天 UTC 03:23（北京时间 11:23）或手动触发时运行。需要 `contents: write` 权限，仅在图片变化时提交。自动更新的日历不含代表作标记，README 里的作品链接会保留。
+Action 默认读取仓库所有者的贡献日历，将 SVG 写入运行环境。[完整工作流](examples/coast.yml)还包含检出仓库与提交图片的步骤。
 
 ```yaml
 - uses: zichen0116/commit-coast@v1
@@ -59,6 +53,12 @@ SVG 保留列车动画和导出时的贡献数据。[GitHub 个人主页 README 
 在你的个人主页仓库里省略 `username` 就能使用自己的数据。主题、动画和路径的默认值分别为 `sunset`、`'true'` 和 `coast.svg`。如果修改输出路径，记得同步修改提交步骤和 Markdown。
 
 </details>
+
+## 展示代表作
+
+**挑选代表作** 支持最多三条你提交且已合并的公开 PR。日历按合并日期（UTC）标记，同一天共用一个圆圈。
+
+点 **复制作品链接**，把带日期的 Markdown 列表粘贴到 README 的图片下方。自动更新的日历不含代表作标记，README 里的作品链接会保留。**复制链接** 可分享在线预览。预览的日期范围随时间推移，超出范围或无法访问的 PR 可能不再显示。
 
 ## 画出本地仓库的提交历史
 
@@ -98,7 +98,7 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 ## 数据与隐私
 
 - 网页和未配置令牌的命令行会把查询的用户名发给第三方 [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api)（`github-contributions-api.jogruber.de`）。
-- 嵌入面板通过 GitHub API 查找同名公开仓库和 README。**挑选代表作** 会从最近更新的 100 条匹配记录中展示最多 50 条。两项查询都不使用你的 GitHub 令牌，访问受限时可能暂时没有结果。
+- **挑选代表作** 通过 GitHub 公开接口查询，无需令牌。页面从最近更新的 100 条匹配记录中展示最多 50 条。访问受限时可能暂时没有结果。
 - 在线预览链接包含用户名、显示设置、选中的仓库名和 PR 编号。打开链接时会重新向 GitHub 核对这些公开 PR。下载的图片只标记日期，不嵌入 PR 标题或链接。
 - Action 通过内置的 `github.token` 请求 GitHub GraphQL。命令行检测到 `GH_TOKEN` 或 `GITHUB_TOKEN` 时也会使用 GraphQL。可见性设置、令牌权限和缓存都可能影响统计结果。
 - 发布图片会公开活跃规律、日期范围、名称和总数。涉及私有项目时，请先检查这些信息是否适合分享。

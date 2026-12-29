@@ -4,25 +4,7 @@
 
 [![A train crosses the bay at sunset above a year of daily contribution lights. Open the generator.](examples/sunset.svg)](https://zichen0116.github.io/commit-coast/)
 
-**[Make yours](https://zichen0116.github.io/commit-coast/)** · [Try @octocat at midnight](https://zichen0116.github.io/commit-coast/?user=octocat&theme=midnight) · [简体中文](README.zh-CN.md)
-
-## Embed in README
-
-From the [generator](https://zichen0116.github.io/commit-coast/)’s **Embed in README** panel, save `coast.svg` beside `README.md` and paste the Markdown below.
-
-```md
-[![Commit Coast](./coast.svg)](https://github.com/zichen0116/commit-coast)
-```
-
-The SVG animates with a fixed calendar. [GitHub profile README docs ↗](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
-
-## Show the work behind a date
-
-**Pick highlights** marks up to three of your merged public pull requests. Each ring represents a merge date in UTC.
-
-**Include highlights** adds dated PR links below the image in the Markdown. **Copy link** shares the live preview. Older or unavailable PRs can drop out as the calendar rolls forward.
-
-## Themes and exports
+**[Make yours](https://zichen0116.github.io/commit-coast/)** · [Try @octocat at midnight](https://zichen0116.github.io/commit-coast/?user=octocat&theme=midnight) · [Copy the workflow](examples/coast.yml) · [简体中文](README.zh-CN.md)
 
 All three examples show the same fictional year. Each column below the rails is a week, oldest on the left. Read Sunday to Saturday from top to bottom. Brighter lights mean busier days. Weekly totals shape the distant shore and the height of the waterfront houses.
 
@@ -32,7 +14,9 @@ All three examples show the same fictional year. Each column below the rails is 
 
 [See the three animations together and get GIFs, video and screenshots →](https://zichen0116.github.io/commit-coast/gallery/)
 
-Point to a square in the generator to see that day's count. All three themes work without sign-in.
+## Add it to your profile
+
+[Open the generator](https://zichen0116.github.io/commit-coast/), enter a GitHub username and choose **Sunset**, **Midnight** or **Sakura**. No sign-in required. Point to a square to see that day's count.
 
 | Export | Best for | Motion |
 | --- | --- | --- |
@@ -40,12 +24,22 @@ Point to a square in the generator to see that day's count. All three themes wor
 | GIF | Sharing in chats or posts | 18-second train loop at 1024 × 416. Always animated, with a still background. |
 | PNG | A snapshot for a slide or a post | Still image at 2048 × 832. |
 
+For a one-time export, save the SVG next to your `README.md` as `coast.svg` and use the Markdown below. For daily updates, let GitHub Actions create the file instead.
+
+1. Generate your own profile, then choose **Add to README → Open GitHub** to open the workflow editor. You can also [copy the default YAML](examples/coast.yml).
+2. In your [public profile repository](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) (`YOURNAME/YOURNAME`), save the workflow as `.github/workflows/coast.yml` on the default branch.
+3. Once **Actions → Commit Coast** has created `coast.svg`, paste this into `README.md`.
+
+```md
+[![My GitHub contribution railway](./coast.svg)](https://github.com/zichen0116/commit-coast)
+```
+
+The workflow runs when you push that YAML file, daily at 03:23 UTC and on manual dispatch. It needs `contents: write` to commit changes to `coast.svg`. If branch protection blocks the push, use the one-time export.
+
 <details>
-<summary>Daily updates · GitHub Actions</summary>
+<summary>Customize the Action step</summary>
 
-**Embed in README → GitHub Actions** generates a workflow for the selected theme. Use **Open GitHub** or save the [workflow](examples/coast.yml) as `.github/workflows/coast.yml` on your profile repository’s default branch. The same Markdown works for the generated `./coast.svg`.
-
-The workflow runs on changes to that file, daily at 03:23 UTC and on manual dispatch. It needs `contents: write` to commit a changed SVG. The Action refreshes the calendar without the selected rings. Markdown links stay as written.
+The Action reads the repository owner's calendar by default. It writes the SVG to the runner's workspace. The [full workflow](examples/coast.yml) handles checkout and publishing.
 
 ```yaml
 - uses: zichen0116/commit-coast@v1
@@ -59,6 +53,12 @@ The workflow runs on changes to that file, daily at 03:23 UTC and on manual disp
 Omit `username` in your profile repository to use your own calendar. The defaults are `sunset`, `'true'` and `coast.svg`. If you change the path, update the publish step and Markdown too.
 
 </details>
+
+## Show the work behind a date
+
+**Pick highlights** marks up to three of your merged public pull requests. Each ring represents a merge date in UTC.
+
+**Copy work links** copies a dated Markdown list to paste below the image in your README. The daily Action refreshes the calendar without the selected rings. Your links stay in place. **Copy link** shares the live preview. Older or unavailable PRs can drop out as the calendar rolls forward.
 
 ## Draw a local repository
 
@@ -98,7 +98,7 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 ## Data and privacy
 
 - Browser lookups and tokenless CLI lookups send the username to the third-party [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api) at `github-contributions-api.jogruber.de`.
-- The embed panel looks up your public profile repository and README via GitHub's API. **Pick highlights** shows up to 50 merges from the 100 most recently updated matches. Neither request uses a GitHub token. Rate limits can temporarily hide results.
+- **Pick highlights** queries GitHub's public API without a token and shows up to 50 merges from the 100 most recently updated matches. Rate limits can temporarily hide results.
 - A shared preview URL contains the username, display settings and selected repository names and pull request numbers. Opening it checks those public pull requests again on GitHub. Downloaded images keep the date markers without embedding titles or URLs.
 - The Action uses GitHub GraphQL with the built-in `github.token`. The CLI uses GraphQL when `GH_TOKEN` or `GITHUB_TOKEN` is set. Visibility settings, token access and caching can change the totals.
 - Publishing the image reveals the activity pattern, date range, label and total. Check the result before sharing private work.
