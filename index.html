@@ -99,7 +99,7 @@
 <dialog id="modal">
   <form method="dialog"><button class="icon" aria-label="Close"><svg><use href="#close"/></svg></button></form>
   <section id="setupPage">
-    <h2 id="setupTitle" data-t="readme">Add to my profile</h2>
+    <h2 id="setupTitle" data-t="readme">Embed in README</h2>
     <div id="demoPrompt" hidden>
       <p data-t="useYours"></p>
       <form id="demoForm" class="row">
@@ -109,33 +109,33 @@
     </div>
     <div id="guide">
       <img id="mini" alt="" width="1024" height="416">
-      <p id="snapshotNote" class="note"></p>
-      <ol class="steps">
-        <li><button class="primary" id="saveArt"><svg><use href="#download"/></svg><span data-t="saveArt">Download coast.svg</span></button></li>
-        <li><a id="editProfile" class="out" target="_blank" rel="noopener"></a>
-          <p id="where" class="note" role="status"></p>
-          <button class="textButton" data-t="recheck" id="recheck" hidden></button>
-        </li>
-        <li><b data-t="drop"></b><p class="note" data-t="commit"></p></li>
-      </ol>
-      <div id="pasteWork" hidden>
-        <button class="dark" id="pasteLinks" data-t="copyWork"></button>
-        <p class="note" data-t="underArt"></p>
+      <div class="assetRow">
+        <span id="artInfo"></span>
+        <button id="saveArt"><svg><use href="#download"/></svg><span data-t="saveArt">Download SVG</span></button>
       </div>
-      <details id="manual">
-        <summary data-t="manualTitle"></summary>
-        <p data-t="manual"></p>
-        <pre id="markdown"></pre><button class="dark" id="copyMD" data-t="copyMD">Copy Markdown</button>
-      </details>
-      <details id="auto">
-        <summary data-t="advanced"></summary>
-        <p data-t="setupIntro"></p>
-        <p data-t="first"></p>
-        <div class="row"><button class="dark" id="copyYaml" data-t="copyYaml">Copy workflow</button><a id="openGit" class="out" data-t="openGit" target="_blank" rel="noopener">Open GitHub ↗</a></div>
-        <details><summary data-t="preview">View workflow</summary><pre id="yaml"></pre></details>
-        <p data-t="second"></p>
-        <pre id="autoCode"></pre><button class="dark" id="copyAuto" data-t="copyMD"></button>
-      </details>
+      <div class="embedBar">
+        <div class="embedModes">
+          <button id="showMarkdown" aria-controls="mdPanel" aria-pressed="true">Markdown</button>
+          <button id="showWorkflow" aria-controls="auto" aria-pressed="false">GitHub Actions</button>
+        </div>
+        <label id="includeLabel" hidden><input type="checkbox" id="includeWork"><span data-t="includeWork"></span></label>
+      </div>
+      <div id="mdPanel">
+        <pre id="markdown" tabindex="0"></pre>
+        <div class="embedActions">
+          <a id="editProfile" target="_blank" rel="noopener" hidden></a>
+          <button class="dark" id="copyMD" data-t="copyMD">Copy Markdown</button>
+        </div>
+      </div>
+      <div id="auto" hidden>
+        <div class="filePath">.github/workflows/coast.yml</div>
+        <pre id="yaml" tabindex="0"></pre>
+        <p class="note" data-t="autoNote"></p>
+        <div class="embedActions">
+          <a id="openGit" data-t="openGit" target="_blank" rel="noopener" hidden></a>
+          <button class="dark" id="copyYaml" data-t="copyYaml">Copy workflow</button>
+        </div>
+      </div>
     </div>
   </section>
   <section id="workPage" hidden>

@@ -6,39 +6,21 @@
 
 **[Make yours](https://zichen0116.github.io/commit-coast/)** · [Try @octocat at midnight](https://zichen0116.github.io/commit-coast/?user=octocat&theme=midnight) · [简体中文](README.zh-CN.md)
 
-## Add it to your profile
+## Embed in README
 
-1. [Open Commit Coast](https://zichen0116.github.io/commit-coast/), enter your GitHub username and click **Generate**. Pick a sky.
-2. Choose **Add to my profile → Download coast.svg**, then **Edit my README**. Sign in on GitHub if prompted.
-3. [Drag the downloaded SVG onto a blank line](https://github.blog/changelog/2022-01-21-allow-to-upload-svg-files-to-markdown/) in the GitHub editor. Wait for the image link to appear, check **Preview** and choose **Commit changes**.
-
-The train moves. The calendar shows the dates you exported. Commit Coast only opens the editor. You decide what to publish.
-
-<details>
-<summary>No public profile README yet?</summary>
-
-Choose **Create a profile repository**. Check that the owner is your account and the repository name matches your username exactly. Select **Public**, turn on **Add README** and create the repository. Return to Commit Coast and click **Created it? Check again**.
-
-If the repository already exists, choose **Create README.md** to add the file at its root. If the editor link is unavailable, [open your GitHub profile and click the pencil beside your README](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github#creating-or-editing-your-profile-readme).
-
-</details>
-
-<details>
-<summary>Can't drag the file? Upload it beside README.md.</summary>
-
-In your profile repository, choose **Add file → Upload files**. Commit `coast.svg` to the same folder as `README.md`. Paste the following line into `README.md`, preview it and commit the edit.
+From the [generator](https://zichen0116.github.io/commit-coast/)’s **Embed in README** panel, save `coast.svg` beside `README.md` and paste the Markdown below.
 
 ```md
-[![My GitHub contribution railway](./coast.svg)](https://github.com/zichen0116/commit-coast)
+[![Commit Coast](./coast.svg)](https://github.com/zichen0116/commit-coast)
 ```
 
-</details>
+The SVG animates with a fixed calendar. [GitHub profile README docs ↗](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
 
 ## Show the work behind a date
 
-Before downloading, choose **Pick highlights**. Select up to three public pull requests you authored and click **Show on calendar**. A ring marks each merge date in UTC. Two merges on one day share a ring.
+**Pick highlights** marks up to three of your merged public pull requests. Each ring represents a merge date in UTC.
 
-Use **Copy work links** to paste a dated list beneath the image in your README. The links are separate Markdown, so readers can open the actual changes. **Copy link** shares the live preview with your picks. The calendar rolls forward, so older or unavailable work can disappear from that preview.
+**Include highlights** adds dated PR links below the image in the Markdown. **Copy link** shares the live preview. Older or unavailable PRs can drop out as the calendar rolls forward.
 
 ## Themes and exports
 
@@ -59,19 +41,11 @@ Point to a square in the generator to see that day's count. All three themes wor
 | PNG | A snapshot for a slide or a post | Still image at 2048 × 832. |
 
 <details>
-<summary>Advanced · Refresh the calendar daily with GitHub Actions</summary>
+<summary>Daily updates · GitHub Actions</summary>
 
-1. Generate your own profile, then choose **Add to my profile → Update the calendar daily → Open GitHub**. You can also [copy the default YAML](examples/coast.yml).
-2. In your [public profile repository](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) (`YOURNAME/YOURNAME`), save the workflow as `.github/workflows/coast.yml` on the default branch.
-3. Once **Actions → Commit Coast** creates `coast.svg`, add the line below to `README.md`. If you dragged in a snapshot earlier, replace that attachment line.
+**Embed in README → GitHub Actions** generates a workflow for the selected theme. Use **Open GitHub** or save the [workflow](examples/coast.yml) as `.github/workflows/coast.yml` on your profile repository’s default branch. The same Markdown works for the generated `./coast.svg`.
 
-```md
-[![My GitHub contribution railway](./coast.svg)](https://github.com/zichen0116/commit-coast)
-```
-
-The Action refreshes the calendar only. It leaves out the hand-picked rings, and your Markdown links stay as you pasted them. The workflow runs when you push that YAML file, daily at 03:23 UTC and on manual dispatch. It needs `contents: write` to commit changes to `coast.svg`. If branch protection blocks the push, use the one-time export.
-
-The Action reads the repository owner's calendar by default. It writes the SVG to the runner's workspace. The [full workflow](examples/coast.yml) handles checkout and publishing.
+The workflow runs on changes to that file, daily at 03:23 UTC and on manual dispatch. It needs `contents: write` to commit a changed SVG. The Action refreshes the calendar without the selected rings. Markdown links stay as written.
 
 ```yaml
 - uses: zichen0116/commit-coast@v1
@@ -124,7 +98,7 @@ node cli.mjs --input days.json --theme sakura --still --output local.svg
 ## Data and privacy
 
 - Browser lookups and tokenless CLI lookups send the username to the third-party [GitHub Contributions API](https://github.com/grubersjoe/github-contributions-api) at `github-contributions-api.jogruber.de`.
-- Profile setup checks for a public repository and README through GitHub's API. **Pick highlights** shows up to 50 merges from the 100 most recently updated matches. Neither request uses a GitHub token. Rate limits can temporarily hide results.
+- The embed panel looks up your public profile repository and README via GitHub's API. **Pick highlights** shows up to 50 merges from the 100 most recently updated matches. Neither request uses a GitHub token. Rate limits can temporarily hide results.
 - A shared preview URL contains the username, display settings and selected repository names and pull request numbers. Opening it checks those public pull requests again on GitHub. Downloaded images keep the date markers without embedding titles or URLs.
 - The Action uses GitHub GraphQL with the built-in `github.token`. The CLI uses GraphQL when `GH_TOKEN` or `GITHUB_TOKEN` is set. Visibility settings, token access and caching can change the totals.
 - Publishing the image reveals the activity pattern, date range, label and total. Check the result before sharing private work.

@@ -49,46 +49,53 @@ export function initProfile({ state, messages, artwork, dialog, copy, refresh })
     }))
   }
 
-  function showLink(info) {
-    const t = messages()
-    const { status, url, workflowUrl } = info
-    $('editProfile').href = url
-    $('editProfile').textContent = status === 'local' ? t.localEdit : t[status]
-    $('where').textContent = t[status + 'Hint'].replaceAll('{login}', state.login)
-    $('recheck').hidden = !['missing', 'empty', 'unavailable'].includes(status)
-    $('openGit').hidden = !workflowUrl
+  function showLink({ status, url, workflowUrl }) {
+    const edit = $('editProfile')
+    edit.href = url
+    edit.textContent = status === 'unavailable' ? '@' + state.login + ' ↗' : messages()[status]
+    edit.hidden = false
     if (workflowUrl) {
       const target = new URL(workflowUrl)
       target.searchParams.set('filename', '.github/workflows/coast.yml')
       target.searchParams.set('value', $('yaml').textContent)
       $('openGit').href = target.href
-    } else {
-      $('openGit').removeAttribute('href')
+      $('openGit').hidden = false
     }
   }
 
   async function locate() {
-    if (state.source === 'local') {
-      return showLink({ status: 'local', url: 'https://github.com/' })
-    }
+    $('editProfile').hidden = $('openGit').hidden = true
+    if (state.source !== 'live') return
     if (links?.status === 'ready') return showLink(links)
     const current = signal()
-    $('editProfile').textContent = messages().checking
-    $('editProfile').removeAttribute('href')
-    $('where').textContent = ''
-    $('recheck').hidden = $('openGit').hidden = true
     try {
       const found = await profileLinks(state.login, { signal: current })
-      if (current.aborted) return
-      links = found
-      showLink(found)
+      if (!current.aborted) {
+        links = found
+        showLink(found)
+      }
     } catch {
-      if (!current.aborted) showLink({ status: 'unavailable', url: 'https://github.com/' + state.login })
+      // The optional editor shortcut must never block copying or downloading.
     }
   }
 
+  function previewCode() {
+    const work = $('includeWork').checked ? highlightsMarkdown(state.highlights) : ''
+    $('markdown').textContent = snippet + (work ? '\n\n' + work : '')
+    $('markdown').scrollTop = 0
+  }
+
+  function toggleMode(auto) {
+    $('showWorkflow').setAttribute('aria-pressed', String(auto))
+    $('showMarkdown').setAttribute('aria-pressed', String(!auto))
+    $('auto').hidden = !auto
+    $('mdPanel').hidden = auto
+    $('includeLabel').hidden = auto || !state.highlights.length
+    $('mini').hidden = $('artInfo').parentElement.hidden = auto
+    $('status').hidden = true
+  }
+
   function open() {
-    const t = messages()
     const demo = state.source === 'demo'
     $('demoPrompt').hidden = !demo
     $('guide').hidden = demo
@@ -98,29 +105,25 @@ export function initProfile({ state, messages, artwork, dialog, copy, refresh })
       $('demoName').focus()
       return
     }
-    for (const el of $('guide').querySelectorAll('details')) el.open = false
     $('mini').src = artwork()
-    $('snapshotNote').textContent = state.motion ? t.snapshot : t.snapshotStill
-    $('saveArt').querySelector('span').textContent = t.saveArt
-    $('pasteWork').hidden = !state.highlights.length
-    $('auto').hidden = state.source !== 'live'
+    $('artInfo').textContent = 'coast.svg  ·  ' + state.data.end
+    $('includeWork').checked = state.highlights.length > 0
+    $('showWorkflow').hidden = state.source !== 'live'
     $('yaml').textContent = workflow(state)
-    const work = highlightsMarkdown(state.highlights)
-    $('markdown').textContent = $('autoCode').textContent = snippet + (work ? '\n\n' + work : '')
+    toggleMode(false)
+    previewCode()
     dialog('setupPage')
     locate()
   }
 
   $('setup').onclick = $('quickSetup').onclick = open
-  $('recheck').onclick = locate
-  $('saveArt').onclick = () => {
-    $('svg').click()
-    $('saveArt').querySelector('span').textContent = messages().saved
-  }
+  $('showWorkflow').onclick = () => toggleMode(true)
+  $('showMarkdown').onclick = () => toggleMode(false)
+  $('saveArt').onclick = () => $('svg').click()
+  $('includeWork').onchange = previewCode
   $('copyYaml').onclick = () => copy($('yaml').textContent)
-  $('copyMD').onclick = $('copyAuto').onclick = () => copy($('markdown').textContent)
-  $('copyWork').onclick = $('pasteLinks').onclick = () => copy(highlightsMarkdown(state.highlights))
-
+  $('copyMD').onclick = () => copy($('markdown').textContent)
+  $('copyWork').onclick = () => copy(highlightsMarkdown(state.highlights))
   function updateCount() {
     $('countWork').textContent = selected.size + ' / 3'
     for (const box of $('picks').querySelectorAll('input')) box.disabled = selected.size >= 3 && !box.checked
