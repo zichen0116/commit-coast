@@ -33,6 +33,17 @@ test('rejects arbitrary XML in usernames and themes', () => {
   assert.throws(() => render(demo(), { theme: 'constructor' }))
 })
 
+test('highlights mark a merge day once, without embedding titles or external links', () => {
+  const data = calendar([{date:'2026-12-29',count:4}])
+  const pick = {date:'2026-12-29', title:'<script>bad()</script>', url:'https://example.org/'}
+  const plain = render(data)
+  const single = render(data, {highlights:[pick]})
+  assert.notEqual(single, plain)
+  assert.doesNotMatch(single, /bad\(\)|example\.org/)
+  assert.equal(render(data, {highlights:[pick, pick]}), single)
+  assert.equal(render(data, {highlights:[{date:'2026-12-28'}]}), plain)
+})
+
 test('all translated interface elements have matching text', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
   assert.deepEqual(Object.keys(en).sort(), Object.keys(zh).sort())

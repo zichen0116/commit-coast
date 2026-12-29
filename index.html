@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#faf6ec">
 <meta name="description" content="Turn a GitHub contribution graph or local Git log into an animated pixel train for your README. Download SVG, GIF and PNG with no signup.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://github-contributions-api.jogruber.de; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://github-contributions-api.jogruber.de https://api.github.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="Commit Coast — Your GitHub year, by rail">
 <meta property="og:description" content="See your contributions light up a seaside railway. Create an animated SVG for your profile.">
 <meta property="og:image" content="https://zichen0116.github.io/commit-coast/examples/postcard.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="site/logo.svg">
 <link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/profile.css">
 <title>Commit Coast — Animated GitHub contribution railway</title>
 <script type="module" src="site/app.mjs"></script>
 </head>
@@ -34,9 +35,13 @@
   </nav>
 </header>
 <main>
-  <section class="intro">
+  <section id="sharedHead" hidden>
+    <div><a id="author" target="_blank" rel="noopener"></a><p data-t="publicPicks"></p></div>
+    <nav><button id="refine" data-t="refine"></button><a id="makeOwn" class="primary" href="./" data-t="makeOwn"></a></nav>
+  </section>
+  <section class="intro" id="editor">
     <h1><span data-t="head">Your GitHub year,</span> <em data-t="rail">by rail.</em></h1>
-    <p data-t="description">Turn your contributions into an animated pixel railway for your profile README.</p>
+    <p data-t="description">Turn your contributions into a moving railway. Link the work behind the lights.</p>
     <form id="lookup">
       <label for="username"><svg><use href="#gh"/></svg></label>
       <input id="username" maxlength="41" required placeholder="GitHub username" aria-label="GitHub username" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -44,7 +49,12 @@
     </form>
     <div class="subline"><span data-t="public">No sign-in</span><span>·</span><button id="importFile"><svg><use href="#import"/></svg><span data-t="import">Use a local Git log</span></button></div>
     <div id="error" role="alert" hidden></div>
+    <div class="row" id="nextSteps" hidden>
+      <button id="quickSetup" class="primary"><svg><use href="#gh"/></svg><span data-t="readme">Add to my profile</span></button>
+      <button id="chooseWork" class="out" data-t="chooseWork">Pick highlights</button>
+    </div>
   </section>
+  <div id="sharedStatus" role="status" hidden></div>
   <article id="ticket">
     <div class="top">
       <div class="serial"><i></i><span id="source">DEMO</span></div>
@@ -66,13 +76,17 @@
       <div><strong id="peak">31</strong><span data-t="peak">best day</span></div>
       <div class="levels"><span data-t="less">Less</span><i></i><i></i><i></i><i></i><i></i><span data-t="more">More</span></div>
     </div>
+    <section id="highlights" hidden>
+      <div class="row"><h2 data-t="workTitle">Selected work</h2><button id="copyWork" data-t="copyWork">Copy links for README</button></div>
+      <ol id="workList"></ol>
+    </section>
     <div class="tear"></div>
     <div class="tools">
       <button id="svg"><svg><use href="#download"/></svg>SVG</button>
       <button id="png"><svg><use href="#download"/></svg>PNG</button>
       <button id="gif"><svg><use href="#download"/></svg><span>GIF</span></button>
       <button id="link"><svg><use href="#share"/></svg><span data-t="share">Copy link</span></button>
-      <button id="setup" class="dark"><svg><use href="#gh"/></svg><span data-t="readme">Add to README</span></button>
+      <button id="setup" class="dark"><svg><use href="#gh"/></svg><span data-t="readme">Add to my profile</span></button>
     </div>
   </article>
   <footer>
@@ -85,15 +99,57 @@
 <dialog id="modal">
   <form method="dialog"><button class="icon" aria-label="Close"><svg><use href="#close"/></svg></button></form>
   <section id="setupPage">
-    <h2 data-t="readme">Add to README</h2>
-    <p data-t="setupIntro"></p>
-    <p data-t="first"></p>
-    <div class="row"><button class="dark" id="copyYaml" data-t="copyYaml">Copy workflow</button><a id="openGit" class="out" data-t="openGit" target="_blank" rel="noopener">Open GitHub ↗</a></div>
-    <details><summary data-t="preview">View workflow</summary><pre id="yaml"></pre></details>
-    <p data-t="second"></p>
-    <pre id="markdown"></pre>
-    <button id="copyMD" class="dark" data-t="copyMD">Copy Markdown</button>
-    <p data-t="manual" class="note"></p>
+    <h2 id="setupTitle" data-t="readme">Add to my profile</h2>
+    <div id="demoPrompt" hidden>
+      <p data-t="useYours"></p>
+      <form id="demoForm" class="row">
+        <input id="demoName" required maxlength="41" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="primary" data-t="generate">Generate</button>
+      </form>
+    </div>
+    <div id="guide">
+      <img id="mini" alt="" width="1024" height="416">
+      <p id="snapshotNote" class="note"></p>
+      <ol class="steps">
+        <li><button class="primary" id="saveArt"><svg><use href="#download"/></svg><span data-t="saveArt">Download coast.svg</span></button></li>
+        <li><a id="editProfile" class="out" target="_blank" rel="noopener"></a>
+          <p id="where" class="note" role="status"></p>
+          <button class="textButton" data-t="recheck" id="recheck" hidden></button>
+        </li>
+        <li><b data-t="drop"></b><p class="note" data-t="commit"></p></li>
+      </ol>
+      <div id="pasteWork" hidden>
+        <button class="dark" id="pasteLinks" data-t="copyWork"></button>
+        <p class="note" data-t="underArt"></p>
+      </div>
+      <details id="manual">
+        <summary data-t="manualTitle"></summary>
+        <p data-t="manual"></p>
+        <pre id="markdown"></pre><button class="dark" id="copyMD" data-t="copyMD">Copy Markdown</button>
+      </details>
+      <details id="auto">
+        <summary data-t="advanced"></summary>
+        <p data-t="setupIntro"></p>
+        <p data-t="first"></p>
+        <div class="row"><button class="dark" id="copyYaml" data-t="copyYaml">Copy workflow</button><a id="openGit" class="out" data-t="openGit" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+        <details><summary data-t="preview">View workflow</summary><pre id="yaml"></pre></details>
+        <p data-t="second"></p>
+        <pre id="autoCode"></pre><button class="dark" id="copyAuto" data-t="copyMD"></button>
+      </details>
+    </div>
+  </section>
+  <section id="workPage" hidden>
+    <h2 data-t="chooseWork"></h2>
+    <p data-t="pickHint"></p>
+    <input type="search" id="filter" autocomplete="off">
+    <p id="pickStatus" role="status" class="note"></p>
+    <div id="picks"></div>
+    <div class="row">
+      <button id="applyWork" class="primary" data-t="applyWork"></button>
+      <button id="clearWork" data-t="clearWork"></button>
+      <span id="countWork"></span>
+    </div>
+    <p class="note" data-t="pickPrivacy"></p>
   </section>
   <section id="filePage">
     <h2 data-t="import">Use a local Git log</h2>

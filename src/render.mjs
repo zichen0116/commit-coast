@@ -7,10 +7,13 @@ export const themes = Object.keys(palettes)
 export const dimensions = { width: 512, height: 208 }
 export const grid = weeks => ({ x: Math.round((513 - weeks.length * 9) / 2), y: 128, dx: 9, dy: 8 })
 
-function bridge(c, data, login) {
+function bridge(c, data, login, highlights) {
   const { weeks, total, start, end } = data
   const pos = grid(weeks)
   const cells = ['', '', '', '', '']
+  // Only draw a ring. Never put titles, links or other remote strings into SVG.
+  const marked = new Set(highlights.map(item => item.date))
+  const rings = []
   const ties = []
   for (let i = 0; i < 128; i++) ties.push(`M${i * 4} 118h2v2h-2z`)
   for (const [i, week] of weeks.entries()) {
@@ -19,13 +22,14 @@ function bridge(c, data, login) {
       const x = pos.x + pos.dx * i
       const y = pos.y + pos.dy * j
       cells[day.level] += `M${x} ${y}h8v7h-8z`
+      if (marked.has(day.date)) rings.push(`M${x + 2} ${y + 1}h4v1h1v3h-1v1h-4v-1h-1v-3h1z`)
     }
   }
   const days = cells.map((d, index) => d && `<path fill="${c.grid[index]}" d="${d}"/>`).join('')
   return `<path fill="${c.deep}" d="M0 116H512V208H0z"/>
 <path fill="${c.edge}" d="M0 116H512v1H0z"/>
 <path fill="${c.cliff}" d="M0 120H512v2H0z${ties.join('')}"/>
-${days}
+${days}${rings.length ? `<path fill="none" stroke="#fff" stroke-width="1" d="${rings.join('')}"/><path fill="none" stroke="#241830" stroke-width=".7" transform="translate(0 1)" d="${rings.join('')}"/>` : ''}
 <g font-family="ui-monospace,Consolas,monospace" font-weight="bold" font-size="7" fill="${c.text}">
 <text x="17" y="199">@${login}</text>
 <text x="495" text-anchor="end" y="199">${total.toLocaleString('en-US')} CONTRIBUTIONS  ·  ${start} — ${end}</text>
@@ -43,7 +47,7 @@ const style = `<style>
 
 /** Return a standalone SVG. Only a validated username and numeric calendar
  * values can enter markup. The SVG never needs to load external resources. */
-export function render(data, { theme = 'sunset', motion = true, login = 'demo', withTrain = true } = {}) {
+export function render(data, { theme = 'sunset', motion = true, login = 'demo', withTrain = true, highlights = [] } = {}) {
   if (!themes.includes(theme)) throw new Error('Unknown theme')
   const name = normalizeLogin(login)
   const c = palettes[theme]
@@ -56,6 +60,6 @@ ${motion ? style : ''}
 ${sky(theme, motion)}
 ${coast(c, data.weeks)}
 ${withTrain ? train(theme, motion) : ''}
-${bridge(c, data, name)}
+${bridge(c, data, name, highlights)}
 </svg>`
 }
