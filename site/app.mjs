@@ -2,6 +2,7 @@ import { demo, fetchCalendar, normalizeLogin } from '../src/calendar.mjs'
 import { readCalendar } from '../src/import.mjs'
 import { render, grid, dimensions, themes } from '../src/render.mjs'
 import { palettes } from '../src/coast.mjs'
+import { workflow } from '../src/workflow.mjs'
 import { initProfile } from './profile-ui.mjs'
 import { shareRefs, fetchShared } from '../src/highlights.mjs'
 import { en, zh, errors } from './strings.mjs'
@@ -9,6 +10,7 @@ import { en, zh, errors } from './strings.mjs'
 const $ = id => document.getElementById(id)
 const all = selector => document.querySelectorAll(selector)
 const params = new URLSearchParams(location.search)
+const repo = 'https://github.com/zichen0116/commit-coast'
 const state = {
   lang: params.get('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'),
   theme: themes.includes(params.get('theme')) ? params.get('theme') : 'sunset',
@@ -26,8 +28,6 @@ function translate() {
   $('username').placeholder = messages.username
   $('gif').title = messages.gifTitle
   $('username').setAttribute('aria-label', messages.username)
-  $('demoName').placeholder = messages.username
-  $('demoName').setAttribute('aria-label', messages.username)
   $('filter').placeholder = messages.filter
   $('filter').setAttribute('aria-label', messages.filter)
   document.querySelector('.themes').setAttribute('aria-label', messages.theme)
@@ -96,12 +96,12 @@ for (const button of all('[data-theme]')) {
   button.onclick = () => { state.theme = button.dataset.theme; refresh() }
 }
 
-async function load(file, { refs, setup = false } = {}) {
+async function load(file, { refs } = {}) {
   pending?.abort()
   const controller = pending = new AbortController()
   $('error').hidden = true
   $('sharedStatus').hidden = true
-  for (const id of ['setup','quickSetup','chooseWork','link']) $(id).disabled = true
+  for (const id of ['setup','chooseWork','link']) $(id).disabled = true
   $('generate').setAttribute('aria-busy', 'true')
   $('generate').firstElementChild.textContent = messages.loading
   try {
@@ -115,7 +115,6 @@ async function load(file, { refs, setup = false } = {}) {
     $('username').value = file ? '' : login
     if (refs) draw()
     else refresh()
-    if (setup) profile.open()
     if (refs && !file) {
       $('sharedStatus').textContent = messages.loading
       $('sharedStatus').hidden = false
@@ -138,7 +137,7 @@ async function load(file, { refs, setup = false } = {}) {
     $('error').hidden = false
   } finally {
     if (controller === pending) {
-      for (const id of ['setup','quickSetup','chooseWork','link']) $(id).disabled = false
+      for (const id of ['setup','chooseWork','link']) $(id).disabled = false
       $('generate').removeAttribute('aria-busy')
       $('generate').firstElementChild.textContent = messages.generate
     }
@@ -242,13 +241,27 @@ function dialog(id) {
   $('modal').scrollTop = 0
 }
 
-const profile = initProfile({ state, messages: () => messages, artwork: () => url, dialog, copy, refresh })
-$('demoForm').onsubmit = event => {
-  event.preventDefault()
-  $('username').value = $('demoName').value
-  $('modal').close()
-  load(undefined, { setup: true })
+const profile = initProfile({ state, messages: () => messages, dialog, copy, refresh })
+$('setup').onclick = () => {
+  const local = state.source === 'local'
+  const contents = $('yaml').textContent = workflow(state)
+  const profile = state.login
+  $('openGit').hidden = state.source !== 'live'
+  if (state.source === 'live') {
+    const target = new URL(`https://github.com/${profile}/${profile}/new/HEAD`)
+    target.searchParams.set('filename', '.github/workflows/coast.yml')
+    target.searchParams.set('value', contents)
+    $('openGit').href = target.href
+  }
+  for (const el of all('#setupPage .row, #setupPage details, #setupPage p')) el.hidden = local
+  const intro = document.querySelector('[data-t=setupIntro]')
+  intro.hidden = false
+  intro.textContent = local ? messages.localSetup : messages.setupIntro
+  $('markdown').textContent = `[![Commit Coast](./coast.svg)](${repo})`
+  dialog('setupPage')
 }
+$('copyYaml').onclick = () => copy($('yaml').textContent)
+$('copyMD').onclick = () => copy($('markdown').textContent)
 $('importFile').onclick = () => dialog('filePage')
 $('copyCmd').onclick = () => copy($('cmd').textContent)
 $('choose').onclick = () => $('file').click()

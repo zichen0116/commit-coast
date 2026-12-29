@@ -7,42 +7,7 @@
 #author{font:650 26px Fraunces,Georgia,serif;overflow-wrap:anywhere}
 #sharedHead>div{min-width:0}
 #sharedHead nav{margin-left:auto}
-#setupPage{width:min(458px,76vw)}
-#setupTitle{font:700 23px/1.15 DM,"Microsoft YaHei",sans-serif;letter-spacing:-.025em}
-#mini{display:block;width:100%;height:auto;margin:18px 0 0;border-radius:9px}
-.assetRow,.embedBar,.embedActions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.assetRow{padding:3px 0 10px}
-#artInfo,.filePath{font:12px/1.6 ui-monospace,Consolas,monospace;color:var(--quiet)}
-#saveArt{font-size:13px;gap:5px}
-#saveArt svg{height:16px;width:16px}
-.embedBar{padding-top:15px;margin:14px 0 0;border-top:1px solid var(--line)}
-#guide:has(#mini:not([hidden])) .embedBar{margin-top:0}
-.embedModes{display:flex;padding:3px;gap:2px;border-radius:9px;background:#ede9df}
-.embedModes button{min-height:30px;border-radius:6px;padding:4px 11px;color:var(--quiet);font-size:13px}
-.embedModes [aria-pressed=true]{color:var(--ink);background:var(--card);box-shadow:0 1px 3px #24223626}
-#includeLabel{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;cursor:pointer}
-#includeLabel input{accent-color:var(--ink);width:15px;height:15px}
-#guide pre{color:#fff4d9;background:#292739;margin:12px 0 16px;padding:15px;max-height:130px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
-#guide pre:focus-visible{outline:3px solid #df7947}
-#guide .filePath{margin:16px 0 0}
-#guide #yaml{max-height:235px;margin:6px 0 0}
-#guide .note{margin:10px 0 16px;font-size:13px}
-.embedActions .dark{margin-left:auto;padding:10px 17px;border-radius:9px}
-.embedActions a{font-size:13px;color:#554f62;overflow-wrap:anywhere}
-.embedActions a:hover{color:var(--orange)}
-@media(max-width:480px){
- #setupPage{width:min(calc(92vw - 52px),375px)}
- #setupTitle{font-size:20px}
- #guide pre{padding:12px;font-size:12px}
- .embedBar{gap:6px}
- .embedModes button{padding:4px 8px;font-size:12px}
- .embedActions .dark{font-size:13px;padding:9px 11px}
- .embedActions{gap:6px}
- .embedActions a,#saveArt{font-size:12px}
- #artInfo{font-size:11px}
-}
-#demoName,#filter{font:500 16px DM,sans-serif;min-width:0;background:#fffefb;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;width:100%}
-#demoName{flex:1}
+#filter{font:500 16px DM,sans-serif;min-width:0;background:#fffefb;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px;width:100%}
 #workPage{min-width:min(450px,73vw)}
 #workPage .row{gap:20px}
 #countWork{margin-left:auto;font-size:14px}
