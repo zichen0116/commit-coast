@@ -16,7 +16,7 @@ test('links to the actual branch and root file using anonymous GETs only', async
   assert.equal(result.url, repo + '/edit/trunk/ReadMe.md')
   assert.equal(result.workflowUrl, repo + '/new/trunk')
   assert.equal(result.profileUrl, profile)
-  assert.deepEqual(mock.mock.calls.map(call => call.arguments[0]), [api, api + '/readme'])
+  assert.deepEqual(mock.mock.calls.map(call => call.arguments[0]), [api + '/readme', api])
   for (const { arguments: [, options] } of mock.mock.calls) {
     assert.equal(options.method ?? 'GET', 'GET')
     assert.equal(options.credentials, 'omit')
@@ -28,10 +28,20 @@ test('links to the actual branch and root file using anonymous GETs only', async
   }
 })
 
+test('a matching GitHub blob path resolves the editor with one request', async t => {
+  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({
+    ...file, html_url: repo.toLowerCase() + '/blob/team/stable/ReadMe.md'
+  }))
+  const result = await profileLinks('Octo-cat')
+  assert.equal(mock.mock.callCount(), 1)
+  assert.equal(result.url, repo + '/edit/team/stable/ReadMe.md')
+  assert.equal(result.workflowUrl, repo + '/new/team/stable')
+})
+
 test('a missing public repo links to a prefilled form for the signed-in owner', async t => {
   const mock = t.mock.method(globalThis, 'fetch', notFound)
   const result = await profileLinks('Octo-cat')
-  assert.equal(mock.mock.callCount(), 1)
+  assert.equal(mock.mock.callCount(), 2)
   assert.equal(result.status, 'missing')
   assert.equal(result.workflowUrl, null)
   assert.equal(result.url, result.createUrl)
