@@ -64,6 +64,8 @@ article{position:relative;border-radius:19px;background:var(--card);border:1px s
 .tools .dark{margin-left:auto}
 footer{justify-content:space-between;align-items:start;padding:20px 5px 28px;gap:20px;color:var(--quiet)}
 footer a{white-space:nowrap}
+footer{flex-wrap:wrap;row-gap:12px}
+footer details[open]{flex-basis:100%;max-width:100%}
 details{font-size:14px;line-height:1.45;max-width:620px}
 summary{cursor:pointer}
 dialog{max-width:min(92vw,562px);padding:30px;color:inherit;background:var(--card);border:1px solid var(--ink);border-radius:17px;box-shadow:0 7px 0 var(--ink)}
